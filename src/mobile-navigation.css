@@ -1,0 +1,27 @@
+.bottom-nav,.mobile-sheet-backdrop{display:none}
+@media(max-width:760px){
+  :root{--bottom-nav-height:68px}
+  html{scroll-padding-bottom:calc(var(--bottom-nav-height) + env(safe-area-inset-bottom,0px) + 20px)}
+  .sidebar{display:none}
+  .workspace{padding-bottom:calc(var(--bottom-nav-height) + env(safe-area-inset-bottom,0px) + 16px)}
+  .bottom-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;inset:auto 0 0;z-index:60;min-height:var(--bottom-nav-height);padding:5px max(5px,env(safe-area-inset-right,0px)) calc(5px + env(safe-area-inset-bottom,0px)) max(5px,env(safe-area-inset-left,0px));background:var(--navy);border-top:1px solid #394251;box-shadow:0 -4px 24px #111b2920}
+  .bottom-nav>button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:58px;min-width:0;padding:7px 2px;background:transparent;border:0;border-radius:8px;color:#a6b0bd;font-size:10px;font-weight:500;line-height:1.2}
+  .bottom-nav>button m-icon{width:22px;height:22px}
+  .bottom-nav>button.active{background:#ffffff08;color:var(--orange-bright)}
+  .bottom-nav>button:focus-visible{outline-offset:-3px}
+  .mobile-sheet-backdrop{display:flex;align-items:flex-end;position:fixed;inset:0;z-index:70;background:#111b2980;backdrop-filter:blur(3px)}
+  .mobile-sheet{width:100%;max-height:min(85dvh,720px);overflow-y:auto;overscroll-behavior:contain;background:var(--paper);border:1px solid var(--line);border-radius:18px 18px 0 0;padding:17px 18px calc(22px + env(safe-area-inset-bottom,0px));box-shadow:0 -12px 50px #0002}
+  .sheet-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding:0 4px}
+  .sheet-heading h2{font-size:20px}
+  .sheet-heading .icon-button{width:44px;height:44px}
+  .sheet-modes{display:flex;flex-direction:column;gap:4px}
+  .sheet-modes>button{display:flex;align-items:center;gap:13px;width:100%;min-height:55px;padding:10px 12px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--ink);text-align:left}
+  .sheet-modes>button>span{font-size:14px;font-weight:550;flex:1}
+  .sheet-modes small{display:block;color:#858b83;font-size:11px;font-weight:400;margin-top:3px}
+  .sheet-modes>button>m-icon:last-child{width:14px;height:14px;color:#a5aa9d}
+  .sheet-modes>button.active{background:#fff0dd;border-color:#ecd0a8;color:#92612b}
+  .sheet-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
+  .sheet-actions>button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-height:67px;padding:8px 4px;border:1px solid #e1e3d9;border-radius:7px;background:white;color:#7e8777;font-size:11px}
+  .sheet-actions m-icon{width:19px;height:19px}
+  .toast{bottom:calc(var(--bottom-nav-height) + env(safe-area-inset-bottom,0px) + 14px)}
+}

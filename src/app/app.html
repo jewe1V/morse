@@ -1,5 +1,5 @@
 <div class="app-shell">
-  <aside class="sidebar" [class.mobile-open]="mobileNav">
+  <aside class="sidebar">
     <a class="brand" href="#" (click)="$event.preventDefault();setTab('generator')"><span class="brand-mark"><i></i><b></b></span><span>Азбука Морзе<small>УЧЕБНАЯ РАДИОСТАНЦИЯ</small></span></a>
     <nav aria-label="Режимы тренажёра">
       @for(item of nav;track item.id){<button class="nav-item" [class.active]="s.tab===item.id" (click)="setTab(item.id)" [attr.aria-current]="s.tab===item.id?'page':null"><m-icon [name]="item.icon"/><span>{{item.name}}<small>{{item.caption}}</small></span>@if(s.tab===item.id){<i class="nav-dot"></i>}</button>}
@@ -9,7 +9,24 @@
       <button class="sidebar-secondary" (click)="openHistory()"><m-icon name="history"/>Журнал тренировок<m-icon name="chevron"/></button>
     </div>
   </aside>
-  @if(mobileNav){<button class="nav-shade" aria-label="Закрыть меню" (click)="mobileNav=false"></button>}
+  <nav class="bottom-nav" aria-label="Режимы на телефоне">
+    @for(item of mobileTabs;track item.id){
+      <button [class.active]="s.tab===item.id" [attr.aria-current]="s.tab===item.id?'page':null" (click)="setTab(item.id)"><m-icon [name]="item.icon"/><span>{{item.name}}</span></button>
+    }
+    <button [class.active]="mobileNav||isExtraMode" aria-label="Ещё режимы" [attr.aria-expanded]="mobileNav" aria-controls="mobile-modes" (click)="mobileNav=!mobileNav"><m-icon name="more"/><span>Ещё</span></button>
+  </nav>
+  @if(mobileNav){
+    <div class="mobile-sheet-backdrop" (click)="mobileNav=false">
+      <section id="mobile-modes" class="mobile-sheet" role="dialog" aria-modal="true" aria-label="Все режимы" (click)="$event.stopPropagation()">
+        <div class="sheet-heading"><h2>Все режимы</h2><button class="icon-button" aria-label="Закрыть меню" (click)="mobileNav=false"><m-icon name="close"/></button></div>
+        <nav class="sheet-modes" aria-label="Все режимы тренажёра">
+          @for(item of nav;track item.id){<button [class.active]="s.tab===item.id" [attr.aria-current]="s.tab===item.id?'page':null" (click)="setTab(item.id)"><m-icon [name]="item.icon"/><span>{{item.name}}<small>{{item.caption}}</small></span><m-icon name="chevron"/></button>}
+        </nav>
+        <div class="sheet-actions"><button (click)="mobileNav=false;modal='reference'"><m-icon name="book"/>Справочник</button><button (click)="mobileNav=false;openHistory()"><m-icon name="history"/>Журнал</button><button (click)="mobileNav=false;install()"><m-icon name="download"/>Установить</button></div>
+      </section>
+    </div>
+  }
+
   <div class="workspace">
     <main>
       <div class="page-heading"><div><h1>{{titles[s.tab]}}</h1></div><button class="button quiet reference-link" (click)="modal='reference'"><m-icon name="book"/>Справочник</button></div>
