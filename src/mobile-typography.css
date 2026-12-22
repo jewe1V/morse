@@ -1,0 +1,99 @@
+@media(max-width:760px){
+  body{font-size:15px}
+  h1{font-size:28px;line-height:1.2}
+  h2,.settings-card h2{font-size:15px;line-height:1.4}
+  h3{font-size:14px}
+  label,.field-grid label,.switch-row,.settings-card>label:not(.switch-row){font-size:12px;line-height:1.4}
+  .field-grid{align-items:end}
+  input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea,
+  .field-grid input,.settings-card .input-unit input{font-size:16px}
+  input:not([type=checkbox]):not([type=radio]):not([type=range]),select{min-height:42px}
+  .input-unit input{width:0;min-width:0;flex:1;font-size:15px;padding:9px 8px}
+  .input-unit span{font-size:10px;padding-right:7px}
+  .input-unit select{font-size:12px;flex:0 0 auto;width:auto;min-width:0;max-width:65%;padding:9px 3px}
+  .field-grid select{font-size:14px}
+  .field-grid .input-unit select{font-size:12px}
+  .field-grid .input-unit input{min-width:42px;padding-right:2px}
+  .field-grid .input-unit select{flex:1;width:0;max-width:none;font-size:11px;padding-left:1px;padding-right:0}
+  .field-label{font-size:12px;gap:8px;align-items:baseline;line-height:1.4}
+  .field-label span,.small-tag{font-size:9px}
+  .step{font-size:10px}
+  .button,.typewriter-top .row-actions .button{font-size:12px;min-height:42px;padding:10px 12px}
+  .row-actions label.button,.settings-transfer label.button{flex-direction:row}
+  .typewriter-top .row-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .typewriter-top .row-actions .button{width:100%;font-size:11.5px;padding:10px 8px;gap:6px}
+  .source-input{flex-wrap:nowrap;gap:8px}
+  .source-input>input{flex:1;min-width:0;font-size:14px;letter-spacing:.6px;padding:10px}
+  .source-input .button{flex-shrink:0;font-size:11px;padding:10px;gap:6px}
+  .source-input .button m-icon{width:13px;height:13px}
+  .segmented{gap:3px}
+  .segmented button{font-size:11px;min-height:40px;padding:8px 4px;line-height:1.3;white-space:nowrap}
+  .segmented button m-icon{display:none}
+  .preset-chips{gap:6px}
+  .preset-chips button{font-size:10px;padding:6px 7px;min-height:28px}
+  .telegram{font-size:20px;letter-spacing:1.5px}
+  .telegram-meta{font-size:9px;letter-spacing:0;gap:6px;flex-wrap:wrap;line-height:1.5}
+  .telegram-bottom{font-size:10px;gap:8px;flex-wrap:wrap}
+  .telegram-bottom .mono>span{font-size:9px}
+  .radio-top{gap:8px}
+  .radio-title{font-size:9px;letter-spacing:.5px}
+  .radio-frequency{font-size:14px;letter-spacing:0;white-space:nowrap}
+  .radio-frequency small{font-size:9px}
+  .radio-bottom{font-size:9px;gap:10px;line-height:1.5}
+  .radio-bottom button{font-size:10px;flex-shrink:0;min-height:32px}
+  .transport{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
+  .transport-buttons{display:flex;flex-wrap:nowrap;gap:6px;min-width:0}
+  .transport .primary{font-size:12px;padding:10px;gap:6px;min-height:42px}
+  .transport .primary m-icon{width:13px;height:13px}
+  .transport .dark{font-size:0;padding:10px;gap:0;min-height:42px;min-width:34px}
+  .transport .dark m-icon{display:flex;width:14px;height:14px}
+  .timer{margin:0;min-width:58px}
+  .timer strong{font-size:26px}
+  .timer>span{font-size:8px;letter-spacing:.5px}
+  .noise-card{flex-direction:column;align-items:stretch}
+  .noise-card h3{font-size:13px}
+  .noise-switches{display:grid;grid-template-columns:1.4fr repeat(7,minmax(0,1fr));gap:4px;width:100%}
+  .noise-switches button,.noise-switches .noise-off{width:100%;height:34px;font-size:11px}
+  .setting-subtitle{font-size:10px;letter-spacing:1px}
+  .volume-label,.volume-label>span{font-size:12px}
+  .text-button{font-size:11px;min-height:40px}
+  .muted,.micro,.tip,.practice-note,.page-heading p{font-size:12px;line-height:1.65}
+  .upload-area strong,.mic-source strong{font-size:14px}
+  .upload-area>span,.mic-source>span{font-size:11px;line-height:1.6;text-align:center}
+  .mic-source .button{font-size:12px}
+  .radio-choice{font-size:12px}
+  .plot-caption{font-size:10px}
+  .telegraph-key strong{font-size:11px}
+  .telegraph-key>span:last-child,.key-hint,.key-hint kbd{font-size:10px}
+  .key-hint{flex-wrap:wrap;row-gap:10px}
+  .stat>span{font-size:11px}
+  .target-text,.answer-text{font-size:19px}
+  .listen-state p{font-size:12px}
+  .typing-stats{font-size:11px;line-height:1.6}
+  .typing-source{font-size:20px}
+  .typing-answer{font-size:18px}
+  .keyboard-heading{font-size:9px}
+  .keyboard-row>button strong{font-size:14px}
+  .keyboard-row>button span,.keyboard-row.bottom button{font-size:8px}
+  .decoder-status{font-size:11px;line-height:1.6}
+  .about-grid p,.about-hero p,.modal>p,.modal ol{font-size:13px}
+  .storage-badge,.settings-transfer p{font-size:11px;line-height:1.6}
+  .history-table td,.history-table th{font-size:11px}
+  .toast{font-size:12px;line-height:1.5}
+  .bottom-nav>button{font-size:11px}
+  .sheet-modes>button>span{font-size:14px}
+  .sheet-modes small,.sheet-actions>button{font-size:11px}
+  .reference-grid strong{font-size:18px}
+  .reference-grid span{font-size:10px}
+}
+@media(max-width:360px){
+  .typewriter-top .row-actions .button m-icon{display:none}
+  .source-card .section-heading .small-tag{font-size:8px;letter-spacing:.3px}
+  .transport{gap:8px}
+  .transport .primary{font-size:11px;padding:10px 7px}
+  .transport .primary m-icon{display:none}
+  .transport .dark{min-width:32px;padding:8px}
+  .timer strong{font-size:23px}
+  .timer>span{font-size:7px;letter-spacing:0}
+  .radio-title{font-size:8px;white-space:nowrap;letter-spacing:.3px}
+}
