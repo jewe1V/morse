@@ -6,11 +6,13 @@ import {ControlsComponent} from './controls';
 import {MorseAudio} from './audio';
 import {LocalDatabase,STORAGE_KEY} from './storage';
 import {loadSettings} from './settings';
+import {installPwaZoomGuard} from './pwa-zoom';
 import {decodeSamples} from './decoder';
 import {PRESETS,MORSE,RUSSIAN,LATIN,DIGITS,PUNCTUATION,clean,grouped,generate,prepareText,timeline,score,decodeCode,codeFor,formatTime,waveSample,dotDuration,type Timeline,type TransmissionSettings} from './morse';
 
 @Component({selector:'app-root',standalone:true,imports:[FormsModule,DatePipe,IconComponent,ControlsComponent],templateUrl:'./app.html'})
 export class AppComponent implements OnInit,OnDestroy {
+ private stopZoomGuard?:()=>void;
  private readonly changeDetector=inject(ChangeDetectorRef);
  private refresh(){if(!this.destroyed)this.changeDetector.markForCheck();}
  s=loadSettings(); db=new LocalDatabase(); audio=new MorseAudio(); presets=PRESETS;
@@ -46,7 +48,7 @@ export class AppComponent implements OnInit,OnDestroy {
  get envelope(){const r=Math.max(0,Math.min(45,this.s.audio.rise)),f=Math.max(0,Math.min(45,this.s.audio.fall));return `M0 140 L${r*7.2} 25 L${720-f*7.2} 25 L720 140`;}
  get transmissionEstimate(){try{return formatTime(timeline(this.text||'Е',this.s.generator).duration);}catch{return '00:00';}}
 
- async ngOnInit(){if(!this.nav.some(n=>n.id===this.s.tab))this.s.tab='generator';const draft=await this.db.get<Record<string,string>>('workspace');if(draft){for(const key of ['text','fileText','fileName','keyTarget','keyResult','receiveText','receiveInput','typeText','typeInput','decoded','decodedCode','audioFileName'] as const)if(typeof draft[key]==='string')this[key]=draft[key];}if(!this.text)this.generateText();this.storageOkay=this.db.available;this.refresh();
+ async ngOnInit(){this.stopZoomGuard=installPwaZoomGuard(window,document);if(!this.nav.some(n=>n.id===this.s.tab))this.s.tab='generator';const draft=await this.db.get<Record<string,string>>('workspace');if(draft){for(const key of ['text','fileText','fileName','keyTarget','keyResult','receiveText','receiveInput','typeText','typeInput','decoded','decodedCode','audioFileName'] as const)if(typeof draft[key]==='string')this[key]=draft[key];}if(!this.text)this.generateText();this.storageOkay=this.db.available;this.refresh();
  this.pulseTimer=setInterval(()=>{if(this.typeActive)this.typeSeconds=(performance.now()-this.typeStarted)/1000;const online=navigator.onLine;if(this.typeActive||online!==this.online){this.online=online;this.refresh();}},300);
  if('serviceWorker'in navigator){try{await navigator.serviceWorker.register(new URL('sw.js',document.baseURI).href,{scope:new URL('./',document.baseURI).href});await navigator.serviceWorker.ready;this.offlineReady=true;}catch{this.offlineReady=false;}this.refresh();}
  }
@@ -102,5 +104,5 @@ export class AppComponent implements OnInit,OnDestroy {
  private releaseMic(){this.stream?.getTracks().forEach(t=>t.stop());this.stream=undefined;this.recording=false;clearInterval(this.recordTimer);}
  exportSettings(){this.download(new Blob([JSON.stringify(this.s,null,2)],{type:'application/json'}),'morse-settings.json');}
  async importSettings(event:Event){const input=event.target as HTMLInputElement,file=input.files?.[0];if(!file)return;try{if(file.size>100_000)throw Error('Слишком большой файл настроек.');const next=JSON.parse(await file.text());if(!next.generator||!next.audio||!next.key)throw Error('Это не файл настроек тренажёра.');localStorage.setItem(STORAGE_KEY,JSON.stringify(next));this.stopPlayback();this.s=loadSettings();this.persist();this.toast('Настройки восстановлены.');}catch(e){this.toast((e as Error).message,true);}input.value='';}
- async ngOnDestroy(){this.destroyed=true;this.stopPlayback();this.endKey();this.stopRecord();this.releaseMic();clearInterval(this.pulseTimer);clearTimeout(this.savedTimer);clearTimeout(this.toastTimer);await this.saveDraft();await this.audio.context?.close();}
+ async ngOnDestroy(){this.destroyed=true;this.stopZoomGuard?.();this.stopPlayback();this.endKey();this.stopRecord();this.releaseMic();clearInterval(this.pulseTimer);clearTimeout(this.savedTimer);clearTimeout(this.toastTimer);await this.saveDraft();await this.audio.context?.close();}
 }
