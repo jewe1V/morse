@@ -13,7 +13,7 @@ export interface TransmissionSettings {
 }
 export interface AudioSettings { frequency: number; volume: number; waveform: 'sine'|'type1'|'type2'|'type3'; shape: number; rise: number; fall: number; noise: number; }
 export const transmissionDefaults: TransmissionSettings = {count:50,unit:'groups',speed:10,repeat:1,charGap:3,wordGap:7,pauseUnit:'dots',noRepeat:false,shortZero:false,group:true,hide:false,sensor:false,start:false,end:false,startText:'=',endText:'',source:'random',alphabet:'12345 67890',manual:'Азбука-Морзе!'};
-export const audioDefaults: AudioSettings = {frequency:800,volume:30,waveform:'type1',shape:50,rise:5,fall:5,noise:0};
+export const audioDefaults: AudioSettings = {frequency:800,volume:100,waveform:'type1',shape:50,rise:5,fall:5,noise:0};
 export function clean(text: string): string { return [...text.toUpperCase()].filter(c=>MORSE[c] || /\s/.test(c)).join('').replace(/\s+/g,' ').trim(); }
 export function grouped(text: string): string { return (text.replace(/\s/g,'').match(/.{1,5}/gu)||[]).join(' '); }
 export function codeFor(char: string, shortZero = false): string { return char==='0' && shortZero ? '-' : MORSE[char.toUpperCase()] || ''; }
