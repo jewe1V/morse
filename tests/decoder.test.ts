@@ -1,0 +1,5 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import {decodeSamples} from '../src/app/decoder.ts';
+import {timeline,transmissionDefaults} from '../src/app/morse.ts';
+test('tone detector decodes a generated Russian telegram with word gaps and automatic speed',()=>{const rate=22050,t=timeline('ЕТАНИМ СУДК 12345',transmissionDefaults),samples=new Float32Array(Math.ceil((t.duration+.3)*rate));for(const e of t.events){const start=Math.round((e.start+.1)*rate),length=Math.round(e.duration*rate);for(let j=0;j<length;j++)samples[start+j]=Math.sin(j*2*Math.PI*800/rate)*.7*Math.min(1,j/80,(length-j)/80);}const result=decodeSamples(samples,rate,{frequency:800,threshold:.25,auto:true,speed:10,language:'ru',shortZero:false});assert.equal(result.text,'ЕТАНИМ СУДК 12345');assert.ok(Math.abs(result.dot-t.dot)<.015);});
+test('tone detector rejects silence',()=>{assert.throws(()=>decodeSamples(new Float32Array(22050),22050,{frequency:800,threshold:.25,auto:true,speed:10,language:'ru',shortZero:false}),/Тон не найден/);});

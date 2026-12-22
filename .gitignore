@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.angular/
+.sites-runtime/
+*.tar.gz
+*.log
+.idea/
+
+.openai/
+.env
+.env.*
