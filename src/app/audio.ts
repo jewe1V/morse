@@ -1,4 +1,5 @@
 import {waveSample, type AudioSettings, type Timeline} from './morse';
+import {activateAudioContext,selectPlaybackSession} from './audio-session';
 export class MorseAudio {
   context?: AudioContext;
   private master?: GainNode;
@@ -8,7 +9,17 @@ export class MorseAudio {
   private keyNode?: AudioBufferSourceNode;
   private keyGain?: GainNode;
   startedAt=0;
-  async init(s:AudioSettings) {this.context??=new AudioContext();this.master??=this.context.createGain();this.master.gain.value=s.volume/100*.45;this.master.connect(this.context.destination);await this.context.resume();}
+  async init(s:AudioSettings) {
+    selectPlaybackSession(globalThis.navigator as Navigator & {audioSession?:{type:string}});
+    if(!this.context||this.context.state==='closed'){
+      const Context=globalThis.AudioContext||(globalThis as typeof globalThis & {webkitAudioContext?:typeof AudioContext}).webkitAudioContext;
+      if(!Context)throw new Error('Этот браузер не поддерживает воспроизведение Web Audio.');
+      this.context=new Context({latencyHint:'interactive'});this.master=undefined;
+    }
+    if(!this.master){this.master=this.context.createGain();this.master.connect(this.context.destination);}
+    this.master.gain.value=s.volume/100*.45;
+    await activateAudioContext(this.context);
+  }
   /** Use the time reaching the output device, rather than the render-ahead clock. */
   outputTime():number {
     const ctx=this.context;if(!ctx)return 0;
